@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ร้านข้าวมันไก่ — รสชาติต้นตำรับ สูตรลับที่สืบทอดกันมา 30 ปี | Authentic Khao Man Gai, Bangkok" />
+  <title>ร้านข้าวมันไก่ | Khao Man Gai Bangkok</title>
+
+  <!-- Google Fonts preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Sarabun:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:         #FAF6EE;
+      --primary:    #C0392B;
+      --accent:     #E67E22;
+      --text:       #2C1810;
+      --text-sec:   #7D5A4F;
+      --card:       #FFF8F0;
+      --gold:       #D4A017;
+      --divider:    #E8DCCC;
+      --white:      #FFFFFF;
+
+      --font-head:  'Kanit', sans-serif;
+      --font-body:  'Sarabun', sans-serif;
+
+      --space-1:    8px;
+      --space-2:    16px;
+      --space-3:    24px;
+      --space-4:    32px;
+      --space-5:    40px;
+      --space-6:    48px;
+      --space-8:    64px;
+      --space-10:   80px;
+      --space-12:   96px;
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+
+      --shadow-sm:  0 1px 4px rgba(44, 24, 16, 0.08);
+      --shadow-md:  0 4px 16px rgba(44, 24, 16, 0.12);
+      --shadow-lg:  0 8px 32px rgba(44, 24, 16, 0.16);
+
+      --transition: 0.3s ease;
+
+      --nav-h:      64px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ─────────────────────────────────────────
+       TYPOGRAPHY SCALE
+    ───────────────────────────────────────── */
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); font-weight: 700; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; }
+    h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 600; }
+    h4 { font-size: 1.05rem; font-weight: 600; }
+
+    p {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-sec);
+      line-height: 1.75;
+    }
+
+    .section-label {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-1);
+    }
+
+    /* ─────────────────────────────────────────
+       LAYOUT UTILITIES
+    ───────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    .section {
+      padding: var(--space-12) 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-6);
+    }
+
+    .section-header h2 {
+      margin-bottom: var(--space-2);
+    }
+
+    .section-header p {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ─────────────────────────────────────────
+       DECORATIVE DIVIDER
+    ───────────────────────────────────────── */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      justify-content: center;
+      margin: var(--space-3) 0;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 48px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .gold-divider span {
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    /* ─────────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), box-shadow var(--transition);
+      background: transparent;
+    }
+
+    #navbar.scrolled {
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo .logo-thai {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      transition: color var(--transition);
+    }
+
+    .nav-logo .logo-en {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      transition: color var(--transition);
+    }
+
+    #navbar.scrolled .nav-logo .logo-thai {
+      color: var(--text);
+    }
+
+    #navbar.scrolled .nav-logo .logo-en {
+      color: var(--text-sec);
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.9);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    #navbar.scrolled .nav-links a {
+      color: var(--text-sec);
+    }
+
+    #navbar.scrolled .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: var(--space-1);
+      border: none;
+      background: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition), background var(--transition);
+    }
+
+    #navbar.scrolled .hamburger span {
+      background: var(--text);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: var(--card);
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      padding: var(--space-3) var(--space-3) var(--space-4);
+      flex-direction: column;
+      gap: var(--space-1);
+      border-top: 2px solid var(--gold);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: color var(--transition);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--primary);
+    }
+
+    .mobile-menu a .arrow {
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* CSS food-color background — warm deep amber to rich brown */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 60%, #8B4513 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 30%, #C67A1A 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, #5C2C0E 0%, transparent 60%),
+        linear-gradient(135deg, #4A1C08 0%, #7B3A0A 25%, #B8680A 55%, #6B2A05 85%, #3A1205 100%);
+    }
+
+    /* Subtle noise/grain texture using CSS */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,0.008) 2px,
+          rgba(255,255,255,0.008) 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 3px,
+          rgba(0,0,0,0.012) 3px,
+          rgba(0,0,0,0.012) 6px
+        );
+    }
+
+    /* Dark overlay for text legibility */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 24, 16, 0.55);
+    }
+
+    /* Decorative circle elements */
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.07;
+    }
+
+    .hero-deco-1 {
+      width: 600px;
+      height: 600px;
+      top: -120px;
+      right: -100px;
+      background: var(--gold);
+    }
+
+    .hero-deco-2 {
+      width: 300px;
+      height: 300px;
+      bottom: 80px;
+      left: -60px;
+      background: var(--accent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 120px var(--space-3) var(--space-10);
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-3);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    .hero-title-thai {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: var(--space-2);
+      text-shadow: 0 2px 24px rgba(0,0,0,0.4);
+    }
+
+    .hero-title-en {
+      font-family: var(--font-head);
+      font-size: clamp(1.3rem, 3.5vw, 2.4rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0 auto var(--space-2);
+      line-height: 1.6;
+    }
+
+    .hero-tagline-en {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: var(--space-6);
+      font-style: italic;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: var(--primary);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 20px rgba(192, 57, 43, 0.45);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #a93226;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(192, 57, 43, 0.55);
+    }
+
+    .btn-primary .btn-icon {
+      font-size: 1.1rem;
+      transition: transform var(--transition);
+    }
+
+    .btn-primary:hover .btn-icon {
+      transform: translateX(4px);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+      padding-top: var(--space-5);
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat .stat-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat .stat-label {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.3;
+    }
+
+    /* scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: var(--space-4);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .scroll-indicator span {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator .chevron {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid rgba(255,255,255,0.4);
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      transform: rotate(45deg);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─────────────────────────────────────────
+       TRUST BAR
+    ───────────────────────────────────────── */
+    #trust {
+      background: var(--text);
+      padding: var(--space-4) 0;
+    }
+
+    .trust-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-8);
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: left;
+    }
+
+    .trust-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .trust-text strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .trust-text span {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .trust-sep {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* ─────────────────────────────────────────
+       MENU SECTION
+    ───────────────────────────────────────── */
+    #menu {
+      background: var(--bg);
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-1);
+      margin-bottom: var(--space-6);
+      background: var(--card);
+      border-radius: 50px;
+      padding: 6px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--divider);
+    }
+
+    .tab-btn {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-sec);
+      background: none;
+      border: none;
+      padding: 10px var(--space-3);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 600;
+      box-shadow: 0 2px 12px rgba(192,57,43,0.35);
+    }
+
+    .tab-btn:not(.active):hover {
+      color: var(--text);
+      background: var(--divider);
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-3);
+    }
+
+    /* Menu card */
+    .menu-card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      border: 1px solid var(--divider);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .menu-card-names {
+      flex: 1;
+    }
+
+    .menu-name-thai {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .menu-name-en {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--text-sec);
+      font-weight: 400;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .menu-price {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-desc-thai {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--text-sec);
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    .menu-desc-en {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--text-sec);
+      opacity: 0.75;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    /* Popular badge */
+    .badge-popular {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--white);
+      padding: 3px 8px;
+      border-radius: 50px;
+      margin-top: var(--space-1);
+      width: fit-content;
+    }
+
+    /* Simple menu item (drinks/desserts — no description) */
+    .menu-card.simple {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .menu-card.simple .menu-card-header {
+      width: 100%;
+      margin: 0;
+    }
+
+    .menu-card.simple .menu-card-names {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─────────────────────────────────────────
+       ABOUT SECTION
+    ───────────────────────────────────────── */
+    #about {
+      background: var(--card);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    /* Image placeholder */
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(ellipse at 30% 40%, #B8680A 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 70%, #8B4513 0%, transparent 50%),
+        linear-gradient(150deg, #6B3010 0%, #A05020 40%, #7A3812 100%);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: var(--space-2);
+      overflow: hidden;
+    }
+
+    .about-img-placeholder .img-icon {
+      font-size: 4rem;
+      opacity: 0.5;
+    }
+
+    .about-img-placeholder .img-label {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Floating badge on image */
+    .about-badge {
+      position: absolute;
+      bottom: var(--space-4);
+      right: calc(-1 * var(--space-4));
+      background: var(--primary);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: var(--space-2) var(--space-3);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .about-badge .badge-num {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .about-badge .badge-text {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.3;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .about-content h2 {
+      margin-bottom: var(--space-1);
+    }
+
+    .about-body-thai {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.85;
+    }
+
+    .about-body-en {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-sec);
+      line-height: 1.75;
+      border-left: 3px solid var(--gold);
+      padding-left: var(--space-3);
+      font-style: italic;
+    }
+
+    /* Feature list */
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: var(--space-1);
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-sec);
+    }
+
+    .about-feature .feature-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ─────────────────────────────────────────
+       HOURS & LOCATION
+    ───────────────────────────────────────── */
+    #info {
+      background: var(--bg);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .info-card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      border: 1px solid var(--divider);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .info-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: rgba(192, 57, 43, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .info-card-header h3 {
+      font-size: 1.1rem;
+    }
+
+    /* Hours table */
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--divider);
+      gap: var(--space-2);
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-day {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+    }
+
+    .hours-day .day-thai {
+      font-weight: 500;
+      color: var(--text);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .hours-day .day-en {
+      font-size: 0.75rem;
+      color: var(--text-sec);
+    }
+
+    .hours-time {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .hours-time.closed {
+      color: var(--text-sec);
+      font-weight: 400;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.85rem;
+    }
+
+    /* Open/closed status indicator */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-top: var(--space-3);
+    }
+
+    .status-badge.open {
+      background: rgba(39, 174, 96, 0.1);
+      color: #27AE60;
+    }
+
+    .status-badge.closed {
+      background: rgba(192, 57, 43, 0.1);
+      color: var(--primary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-badge.open .status-dot {
+      background: #27AE60;
+      animation: pulse-green 2s ease-in-out infinite;
+    }
+
+    .status-badge.closed .status-dot {
+      background: var(--primary);
+    }
+
+    @keyframes pulse-green {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    /* Location details */
+    .location-details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .location-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .location-item-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .location-item-text .lbl {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .location-item-text .val-thai {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .location-item-text .val-en {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--text-sec);
+      display: block;
+      line-height: 1.4;
+    }
+
+    .location-item-text a {
+      color: var(--primary);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .location-item-text a:hover {
+      color: #a93226;
+    }
+
+    /* Map placeholder */
+    .map-placeholder {
+      margin-top: var(--space-3);
+      width: 100%;
+      height: 160px;
+      background:
+        linear-gradient(135deg, #E8DCCC 0%, #D4C4B0 100%);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: var(--space-1);
+      border: 1px solid var(--divider);
+    }
+
+    .map-placeholder .map-icon {
+      font-size: 2rem;
+      opacity: 0.4;
+    }
+
+    .map-placeholder .map-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--text-sec);
+      opacity: 0.7;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    #footer {
+      background: var(--text);
+      padding: var(--space-8) 0 var(--space-4);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+
+    .footer-brand .brand-name {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-brand .brand-en {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 280px;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-3);
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .footer-col ul li a {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      transition: color var(--transition);
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--white);
+    }
+
+    .footer-col .contact-item {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .footer-col .contact-item .ci-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: var(--space-4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-gold-line {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin-bottom: var(--space-8);
+      opacity: 0.4;
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE — TABLET
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+      }
+
+      .about-badge {
+        right: var(--space-4);
+      }
+
+      .about-img-placeholder {
+        aspect-ratio: 16 / 9;
+        max-height: 340px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .trust-sep {
+        display: none;
+      }
+
+      .trust-inner {
+        gap: var(--space-5);
+      }
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE — MOBILE
+    ───────────────────────────────────────── */
+    @media (max-width: 600px) {
+      :root {
+        --space-12: 64px;
+        --space-10: 56px;
+        --space-8:  48px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-stats {
+        gap: var(--space-4);
+      }
+
+      .hero-stat .stat-num {
+        font-size: 1.6rem;
+      }
+
+      .tab-bar {
+        gap: 2px;
+        padding: 4px;
+      }
+
+      .tab-btn {
+        font-size: 0.78rem;
+        padding: 8px var(--space-2);
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .trust-inner {
+        flex-direction: column;
+        gap: var(--space-3);
+        align-items: flex-start;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .about-badge {
+        bottom: var(--space-2);
+        right: var(--space-2);
+      }
+    }
+
+    /* ─────────────────────────────────────────
+       SCROLL ANIMATION HELPERS
+    ───────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children */
+    .stagger .fade-up:nth-child(1) { transition-delay: 0s;    }
+    .stagger .fade-up:nth-child(2) { transition-delay: 0.08s; }
+    .stagger .fade-up:nth-child(3) { transition-delay: 0.16s; }
+    .stagger .fade-up:nth-child(4) { transition-delay: 0.24s; }
+    .stagger .fade-up:nth-child(5) { transition-delay: 0.32s; }
+    .stagger .fade-up:nth-child(6) { transition-delay: 0.40s; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="ร้านข้าวมันไก่ — กลับหน้าแรก">
+        <span class="logo-thai">ร้านข้าวมันไก่</span>
+        <span class="logo-en">Khao Man Gai</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#menu">เมนู / Menu</a></li>
+        <li><a href="#about">เกี่ยวกับเรา / About</a></li>
+        <li><a href="#info">ติดต่อ / Contact</a></li>
+      </ul>
+
+      <button
+        class="hamburger"
+        id="hamburger-btn"
+        aria-label="เปิด/ปิดเมนู"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu">
+    <a href="#menu" class="mobile-nav-link">
+      เมนู <span style="font-size:0.75rem; color: var(--text-sec)">/ Menu</span>
+      <span class="arrow">›</span>
+    </a>
+    <a href="#about" class="mobile-nav-link">
+      เกี่ยวกับเรา <span style="font-size:0.75rem; color: var(--text-sec)">/ About</span>
+      <span class="arrow">›</span>
+    </a>
+    <a href="#info" class="mobile-nav-link">
+      ติดต่อ <span style="font-size:0.75rem; color: var(--text-sec)">/ Contact</span>
+      <span class="arrow">›</span>
+    </a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section id="hero" aria-label="ยินดีต้อนรับสู่ร้านข้าวมันไก่">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-deco hero-deco-1" aria-hidden="true"></div>
+    <div class="hero-deco hero-deco-2" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" aria-hidden="true">Bangkok · Street Food · Since 1994</p>
+
+      <h1 class="hero-title-thai">ร้านข้าวมันไก่</h1>
+      <p class="hero-title-en">Khao Man Gai</p>
+
+      <p class="hero-tagline">
+        "รสชาติต้นตำรับ สูตรลับที่สืบทอดกันมา 30 ปี"
+      </p>
+      <p class="hero-tagline-en">
+        "Authentic family recipe, passed down for 30 years"
+      </p>
+
+      <a href="#menu" class="btn-primary" aria-label="ดูเมนูอาหาร">
+        ดูเมนู / View Menu
+        <span class="btn-icon" aria-hidden="true">→</span>
+      </a>
+
+      <div class="hero-stats" role="list" aria-label="ข้อมูลร้าน">
+        <div class="hero-stat" role="listitem">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">ปีแห่งประสบการณ์<br>Years of experience</div>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <div class="stat-num">฿65</div>
+          <div class="stat-label">เริ่มต้นเพียง<br>Starting from</div>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">ไก่สดทุกวัน<br>Fresh chicken daily</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>เลื่อนลง</span>
+      <div class="chevron"></div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       TRUST BAR
+  ═══════════════════════════════════════ -->
+  <div id="trust" role="complementary" aria-label="เหตุผลที่ควรเลือกเรา">
+    <div class="container">
+      <div class="trust-inner">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">🐓</div>
+          <div class="trust-text">
+            <strong>ไก่สดทุกวัน</strong>
+            <span>Fresh chicken delivered daily</span>
+          </div>
+        </div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">🌾</div>
+          <div class="trust-text">
+            <strong>ข้าวหอมมะลิแท้</strong>
+            <span>Premium jasmine rice</span>
+          </div>
+        </div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">⭐</div>
+          <div class="trust-text">
+            <strong>เปิดมา 30 ปี</strong>
+            <span>Family recipe since 1994</span>
+          </div>
+        </div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">🏆</div>
+          <div class="trust-text">
+            <strong>สูตรต้นตำรับ</strong>
+            <span>Authentic Hainanese-Thai style</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       MENU SECTION
+  ═══════════════════════════════════════ -->
+  <section id="menu" class="section" aria-labelledby="menu-heading">
+    <div class="container">
+
+      <div class="section-header fade-up">
+        <p class="section-label" aria-hidden="true">— สั่งอาหาร —</p>
+        <h2 id="menu-heading">เมนูอาหาร</h2>
+        <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+        <p>อาหารปรุงสดทุกจาน โดยใช้วัตถุดิบคุณภาพดี<br>
+          <em style="font-size:0.9rem;">Every dish freshly prepared with quality ingredients</em>
+        </p>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="tab-bar" role="tablist" aria-label="หมวดหมู่เมนู">
+        <button
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-main"
+          id="tab-btn-main"
+          data-tab="main"
+        >
+          ข้าวมันไก่
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-drinks"
+          id="tab-btn-drinks"
+          data-tab="drinks"
+        >
+          เครื่องดื่ม
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-desserts"
+          id="tab-btn-desserts"
+          data-tab="desserts"
+        >
+          ของหวาน
+        </button>
+      </div>
+
+      <!-- ─── TAB: Main dishes ─── -->
+      <div
+        class="tab-panel active"
+        id="tab-main"
+        role="tabpanel"
+        aria-labelledby="tab-btn-main"
+      >
+        <div class="menu-grid stagger">
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">ข้าวมันไก่ต้ม</div>
+                <div class="menu-name-en">Steamed Chicken Rice</div>
+              </div>
+              <div class="menu-price">฿65</div>
+            </div>
+            <p class="menu-desc-thai">ไก่ต้มนุ่มๆ เสิร์ฟพร้อมข้าวมันและน้ำซุปใส</p>
+            <p class="menu-desc-en">Tender poached chicken with fragrant rice and clear broth</p>
+            <div class="badge-popular">★ ยอดนิยม / Most popular</div>
+          </article>
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">ข้าวมันไก่ทอด</div>
+                <div class="menu-name-en">Fried Chicken Rice</div>
+              </div>
+              <div class="menu-price">฿70</div>
+            </div>
+            <p class="menu-desc-thai">ไก่ทอดกรอบทอง เสิร์ฟพร้อมข้าวมัน</p>
+            <p class="menu-desc-en">Golden crispy fried chicken with fragrant rice</p>
+          </article>
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">ข้าวมันไก่คู่</div>
+                <div class="menu-name-en">Mixed Chicken Rice</div>
+              </div>
+              <div class="menu-price">฿85</div>
+            </div>
+            <p class="menu-desc-thai">ไก่ต้มและไก่ทอดในจานเดียว</p>
+            <p class="menu-desc-en">Both steamed and fried chicken</p>
+            <div class="badge-popular">✦ คุ้มค่า / Best value</div>
+          </article>
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">ข้าวมันไก่พิเศษ</div>
+                <div class="menu-name-en">Special Chicken Rice</div>
+              </div>
+              <div class="menu-price">฿95</div>
+            </div>
+            <p class="menu-desc-thai">ไก่ขนาดใหญ่ พร้อมไข่ต้มและน้ำซุป</p>
+            <p class="menu-desc-en">Large portion with boiled egg and extra broth</p>
+          </article>
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">น้ำซุปไก่</div>
+                <div class="menu-name-en">Chicken Broth</div>
+              </div>
+              <div class="menu-price">฿20</div>
+            </div>
+            <p class="menu-desc-thai">น้ำซุปใสรสกลมกล่อม</p>
+            <p class="menu-desc-en">Clear aromatic chicken soup</p>
+          </article>
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">ไข่ต้ม</div>
+                <div class="menu-name-en">Boiled Egg</div>
+              </div>
+              <div class="menu-price">฿10</div>
+            </div>
+            <p class="menu-desc-thai">ไข่ต้มสุก เสริมความอิ่ม</p>
+            <p class="menu-desc-en">Add-on boiled egg</p>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ─── TAB: Drinks ─── -->
+      <div
+        class="tab-panel"
+        id="tab-drinks"
+        role="tabpanel"
+        aria-labelledby="tab-btn-drinks"
+        hidden
+      >
+        <div class="menu-grid stagger">
+
+          <article class="menu-card simple fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">ชาไทย</div>
+                <div class="menu-name-en">Thai Iced Tea</div>
+              </div>
+              <div class="menu-price">฿30</div>
+            </div>
+          </article>
+
+          <article class="menu-card simple fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">กาแฟเย็น</div>
+                <div class="menu-name-en">Thai Iced Coffee</div>
+              </div>
+              <div class="menu-price">฿30</div>
+            </div>
+          </article>
+
+          <article class="menu-card simple fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">น้ำเปล่า</div>
+                <div class="menu-name-en">Water</div>
+              </div>
+              <div class="menu-price">฿10</div>
+            </div>
+          </article>
+
+          <article class="menu-card simple fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">โค้ก/เป๊ปซี่</div>
+                <div class="menu-name-en">Coke / Pepsi</div>
+              </div>
+              <div class="menu-price">฿20</div>
+            </div>
+          </article>
+
+          <article class="menu-card simple fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">น้ำมะนาว</div>
+                <div class="menu-name-en">Fresh Lime Juice</div>
+              </div>
+              <div class="menu-price">฿25</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ─── TAB: Desserts ─── -->
+      <div
+        class="tab-panel"
+        id="tab-desserts"
+        role="tabpanel"
+        aria-labelledby="tab-btn-desserts"
+        hidden
+      >
+        <div class="menu-grid stagger">
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">ข้าวเหนียวมะม่วง</div>
+                <div class="menu-name-en">Mango Sticky Rice</div>
+              </div>
+              <div class="menu-price">฿60</div>
+            </div>
+            <p class="menu-desc-thai">ข้าวเหนียวหวานหอมกับมะม่วงสุก กะทิสด</p>
+            <p class="menu-desc-en">Sweet glutinous rice with ripe mango and fresh coconut cream</p>
+            <div class="badge-popular">★ ยอดนิยม / Tourist favourite</div>
+          </article>
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">บัวลอย</div>
+                <div class="menu-name-en">Bua Loy — Thai Dumplings</div>
+              </div>
+              <div class="menu-price">฿35</div>
+            </div>
+            <p class="menu-desc-thai">ลูกบัวลอยแป้งข้าวเหนียวในกะทิหวาน</p>
+            <p class="menu-desc-en">Glutinous rice dumplings in warm sweetened coconut milk</p>
+          </article>
+
+          <article class="menu-card fade-up">
+            <div class="menu-card-header">
+              <div class="menu-card-names">
+                <div class="menu-name-thai">วุ้นมะพร้าว</div>
+                <div class="menu-name-en">Coconut Jelly</div>
+              </div>
+              <div class="menu-price">฿30</div>
+            </div>
+            <p class="menu-desc-thai">วุ้นมะพร้าวเนื้อนุ่ม หวานเย็นชื่นใจ</p>
+            <p class="menu-desc-en">Silky coconut jelly, lightly sweet and refreshing</p>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════ -->
+  <section id="about" class="section" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Image -->
+        <div class="about-image-wrap fade-up">
+          <div class="about-img-placeholder" aria-label="ภาพร้านข้าวมันไก่">
+            <div class="img-icon" aria-hidden="true">🍚</div>
+            <div class="img-label" aria-hidden="true">ร้านข้าวมันไก่</div>
+          </div>
+          <div class="about-badge" aria-label="เปิดมา 30 ปี">
+            <div class="badge-num">30</div>
+            <div class="badge-text">ปีแห่งประสบการณ์<br>Years serving Bangkok</div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="about-content fade-up">
+          <p class="section-label" aria-hidden="true">— เรื่องราวของเรา —</p>
+          <h2 id="about-heading">เกี่ยวกับเรา</h2>
+          <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+
+          <p class="about-body-thai">
+            ร้านข้าวมันไก่ของเราเปิดมากว่า 30 ปี ด้วยสูตรลับที่สืบทอดจากรุ่นสู่รุ่น
+            เราใช้ไก่สดคุณภาพดีและข้าวหอมมะลิแท้ ปรุงด้วยความใส่ใจทุกจาน
+          </p>
+
+          <p class="about-body-en">
+            Our restaurant has been serving authentic Khao Man Gai for over 30 years.
+            Using fresh free-range chicken and premium jasmine rice, every plate is
+            prepared with care using our closely guarded family recipe.
+          </p>
+
+          <div class="about-features" role="list" aria-label="จุดเด่นของร้าน">
+            <div class="about-feature" role="listitem">
+              <span class="feature-icon" aria-hidden="true">🐓</span>
+              <span>ไก่สดจากฟาร์มคุณภาพ — Fresh chicken sourced daily from quality farms</span>
+            </div>
+            <div class="about-feature" role="listitem">
+              <span class="feature-icon" aria-hidden="true">🌾</span>
+              <span>ข้าวหอมมะลิแท้ 100% — Genuine Thai jasmine rice, never substituted</span>
+            </div>
+            <div class="about-feature" role="listitem">
+              <span class="feature-icon" aria-hidden="true">🫙</span>
+              <span>น้ำซุปต้มสดทุกเช้า — Broth simmered fresh every morning from scratch</span>
+            </div>
+            <div class="about-feature" role="listitem">
+              <span class="feature-icon" aria-hidden="true">👨‍👩‍👧</span>
+              <span>กิจการครอบครัวรุ่นที่สอง — Second-generation family business</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       HOURS & LOCATION
+  ═══════════════════════════════════════ -->
+  <section id="info" class="section" aria-labelledby="info-heading">
+    <div class="container">
+
+      <div class="section-header fade-up">
+        <p class="section-label" aria-hidden="true">— มาหาเรา —</p>
+        <h2 id="info-heading">เวลาเปิด-ปิด &amp; ที่ตั้ง</h2>
+        <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+        <p>Hours &amp; Location</p>
+      </div>
+
+      <div class="info-grid">
+
+        <!-- Hours card -->
+        <div class="info-card fade-up" aria-label="เวลาทำการ">
+          <div class="info-card-header">
+            <div class="info-card-icon" aria-hidden="true">🕖</div>
+            <div>
+              <h3>เวลาทำการ</h3>
+              <p style="font-size:0.8rem; margin:0;">Opening Hours</p>
+            </div>
+          </div>
+
+          <div class="hours-list" role="list">
+            <div class="hours-row" role="listitem">
+              <div class="hours-day">
+                <span class="day-thai">จันทร์ – ศุกร์</span>
+                <span class="day-en">Mon – Fri</span>
+              </div>
+              <div class="hours-time">07:00 – 15:00</div>
+            </div>
+            <div class="hours-row" role="listitem">
+              <div class="hours-day">
+                <span class="day-thai">เสาร์ – อาทิตย์</span>
+                <span class="day-en">Sat – Sun</span>
+              </div>
+              <div class="hours-time">07:00 – 14:00</div>
+            </div>
+            <div class="hours-row" role="listitem">
+              <div class="hours-day">
+                <span class="day-thai">วันหยุดนักขัตฤกษ์</span>
+                <span class="day-en">Public Holidays</span>
+              </div>
+              <div class="hours-time closed">ปิด / Closed</div>
+            </div>
+          </div>
+
+          <!-- Live open/closed indicator — computed by JS -->
+          <div id="status-indicator" class="status-badge" aria-live="polite" aria-label="สถานะร้านในขณะนี้">
+            <div class="status-dot"></div>
+            <span id="status-text">กำลังตรวจสอบ…</span>
+          </div>
+        </div>
+
+        <!-- Location card -->
+        <div class="info-card fade-up" aria-label="ที่ตั้งและการติดต่อ">
+          <div class="info-card-header">
+            <div class="info-card-icon" aria-hidden="true">📍</div>
+            <div>
+              <h3>ที่ตั้งร้าน</h3>
+              <p style="font-size:0.8rem; margin:0;">Location &amp; Contact</p>
+            </div>
+          </div>
+
+          <div class="location-details">
+
+            <div class="location-item">
+              <span class="location-item-icon" aria-hidden="true">📌</span>
+              <div class="location-item-text">
+                <span class="lbl">ที่อยู่ / Address</span>
+                <span class="val-thai">123 ถนนสุขุมวิท, กรุงเทพฯ 10110</span>
+                <span class="val-en">123 Sukhumvit Road, Bangkok 10110</span>
+              </div>
+            </div>
+
+            <div class="location-item">
+              <span class="location-item-icon" aria-hidden="true">📞</span>
+              <div class="location-item-text">
+                <span class="lbl">โทรศัพท์ / Phone</span>
+                <span class="val-thai">
+                  <a href="tel:021234567" aria-label="โทร 02-123-4567">02-123-4567</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="location-item">
+              <span class="location-item-icon" aria-hidden="true">🚆</span>
+              <div class="location-item-text">
+                <span class="lbl">การเดินทาง / Getting here</span>
+                <span class="val-thai">รถไฟฟ้า BTS สถานีอโศก ทางออก 3</span>
+                <span class="val-en">BTS Asok Station, Exit 3 (approx. 5 min walk)</span>
+              </div>
+            </div>
+
+            <div class="location-item">
+              <span class="location-item-icon" aria-hidden="true">🅿️</span>
+              <div class="location-item-text">
+                <span class="lbl">ที่จอดรถ / Parking</span>
+                <span class="val-en">Street parking available on Soi Sukhumvit</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Map placeholder -->
+          <div class="map-placeholder" aria-label="แผนที่ตำแหน่งร้าน — ยังไม่ได้ฝัง">
+            <div class="map-icon" aria-hidden="true">🗺️</div>
+            <div class="map-label">แผนที่ / Map — 123 Sukhumvit Rd, Bangkok</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-gold-line" aria-hidden="true"></div>
+
+      <div class="footer-inner">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="brand-name">ร้านข้าวมันไก่</div>
+          <div class="brand-en">Khao Man Gai · Bangkok</div>
+          <p>
+            รสชาติต้นตำรับที่สืบทอดมากว่า 30 ปี<br>
+            <em style="font-size:0.82rem; opacity:0.75;">Authentic taste, family tradition since 1994.</em>
+          </p>
+        </div>
+
+        <!-- Quick links -->
+        <div class="footer-col">
+          <h4>เมนูลัด / Quick Links</h4>
+          <ul role="list">
+            <li><a href="#menu">เมนูอาหาร / Menu</a></li>
+            <li><a href="#about">เกี่ยวกับเรา / About</a></li>
+            <li><a href="#info">ที่ตั้งร้าน / Location</a></li>
+            <li><a href="#info">เวลาทำการ / Hours</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>ติดต่อเรา / Contact</h4>
+          <div style="display:flex; flex-direction:column; gap: 12px;">
+            <div class="contact-item">
+              <span class="ci-icon" aria-hidden="true">📍</span>
+              <span>123 ถนนสุขุมวิท<br>กรุงเทพฯ 10110</span>
+            </div>
+            <div class="contact-item">
+              <span class="ci-icon" aria-hidden="true">📞</span>
+              <a href="tel:021234567" style="color: rgba(255,255,255,0.55); transition: color 0.3s ease;">02-123-4567</a>
+            </div>
+            <div class="contact-item">
+              <span class="ci-icon" aria-hidden="true">🕖</span>
+              <span>เปิด 07:00 – 15:00<br>จ–ศ / Mon–Fri</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 ร้านข้าวมันไก่. สงวนลิขสิทธิ์ทุกประการ.</p>
+        <p style="font-size:0.72rem; color: rgba(255,255,255,0.2);">
+          Designed with care for authentic Thai street food
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ─── 1. Navbar scroll behaviour ─── */
+    (function () {
+      var navbar = document.getElementById('navbar');
+      var lastScroll = 0;
+
+      function onScroll() {
+        var y = window.scrollY;
+        if (y > 48) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        lastScroll = y;
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll(); // run on load in case page is refreshed mid-scroll
+    }());
+
+
+    /* ─── 2. Hamburger / mobile menu ─── */
+    (function () {
+      var btn  = document.getElementById('hamburger-btn');
+      var menu = document.getElementById('mobile-menu');
+      var mobileLinks = menu.querySelectorAll('a');
+
+      function closeMenu() {
+        btn.classList.remove('open');
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', function () {
+        var isOpen = menu.classList.contains('open');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          btn.classList.add('open');
+          menu.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      // Close on link click
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Close on outside click
+      document.addEventListener('click', function (e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMenu();
+      });
+    }());
+
+
+    /* ─── 3. Menu tabs ─── */
+    (function () {
+      var tabBtns   = document.querySelectorAll('.tab-btn');
+      var tabPanels = document.querySelectorAll('.tab-panel');
+
+      function activateTab(targetTab) {
+        tabBtns.forEach(function (btn) {
+          var isTarget = btn.dataset.tab === targetTab;
+          btn.classList.toggle('active', isTarget);
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        });
+
+        tabPanels.forEach(function (panel) {
+          var isTarget = panel.id === 'tab-' + targetTab;
+          panel.classList.toggle('active', isTarget);
+          if (isTarget) {
+            panel.removeAttribute('hidden');
+            // Trigger fade-up for newly visible cards
+            var cards = panel.querySelectorAll('.fade-up');
+            // Reset then re-trigger
+            cards.forEach(function (c) { c.classList.remove('visible'); });
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                cards.forEach(function (c) { c.classList.add('visible'); });
+              });
+            });
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.dataset.tab);
+        });
+
+        // Keyboard: arrow keys for tab list
+        btn.addEventListener('keydown', function (e) {
+          var btnsArr = Array.from(tabBtns);
+          var idx     = btnsArr.indexOf(btn);
+          if (e.key === 'ArrowRight') {
+            var next = btnsArr[(idx + 1) % btnsArr.length];
+            next.focus();
+            activateTab(next.dataset.tab);
+          } else if (e.key === 'ArrowLeft') {
+            var prev = btnsArr[(idx - 1 + btnsArr.length) % btnsArr.length];
+            prev.focus();
+            activateTab(prev.dataset.tab);
+          }
+        });
+      });
+    }());
+
+
+    /* ─── 4. Scroll-triggered fade-up animations ─── */
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: make everything visible
+        document.querySelectorAll('.fade-up').forEach(function (el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      // Observe all fade-up elements that are in visible panels
+      document.querySelectorAll('.tab-panel.active .fade-up, .section .fade-up, #about .fade-up, #info .fade-up').forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // Also observe section-level fade-up elements
+      document.querySelectorAll('.section-header.fade-up, .about-image-wrap.fade-up, .about-content.fade-up, .info-card.fade-up').forEach(function (el) {
+        observer.observe(el);
+      });
+    }());
+
+
+    /* ─── 5. Live open / closed indicator ─── */
+    (function () {
+      var indicator = document.getElementById('status-indicator');
+      var statusText = document.getElementById('status-text');
+      if (!indicator || !statusText) return;
+
+      // Hours definition (24h): [openH, openM, closeH, closeM] or null = closed
+      // Day index: 0=Sun, 1=Mon, ... 6=Sat
+      var HOURS = [
+        [7, 0, 14, 0],  // Sun
+        [7, 0, 15, 0],  // Mon
+        [7, 0, 15, 0],  // Tue
+        [7, 0, 15, 0],  // Wed
+        [7, 0, 15, 0],  // Thu
+        [7, 0, 15, 0],  // Fri
+        [7, 0, 14, 0],  // Sat
+      ];
+
+      function checkStatus() {
+        // Use Bangkok time (UTC+7) regardless of user's locale
+        var now   = new Date();
+        var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        var bkk   = new Date(utcMs + 7 * 3600000);
+
+        var day   = bkk.getDay();
+        var h     = bkk.getHours();
+        var m     = bkk.getMinutes();
+        var mins  = h * 60 + m;
+
+        var dayHours = HOURS[day];
+        var openMins  = dayHours[0] * 60 + dayHours[1];
+        var closeMins = dayHours[2] * 60 + dayHours[3];
+
+        // Treat public holidays as always-closed — we can't know them dynamically,
+        // so we just show based on time; copy makes it clear PH is closed.
+        var isOpen = mins >= openMins && mins < closeMins;
+
+        if (isOpen) {
+          indicator.className = 'status-badge open';
+          var closeHour = dayHours[2];
+          var closeMin  = dayHours[3];
+          var closeStr  = closeHour + ':' + (closeMin === 0 ? '00' : closeMin);
+          statusText.textContent = 'เปิดอยู่ขณะนี้ · Open until ' + closeStr;
+        } else {
+          indicator.className = 'status-badge closed';
+
+          // Find next open day
+          var tomorrow = (day + 1) % 7;
+          var nextDay  = HOURS[tomorrow];
+          var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+          var openStr  = nextDay[0] + ':' + (nextDay[1] === 0 ? '00' : nextDay[1]);
+          statusText.textContent = 'ปิดแล้ว · Opens ' + dayNames[tomorrow] + ' at ' + openStr;
+        }
+      }
+
+      checkStatus();
+      // Re-check every minute
+      setInterval(checkStatus, 60000);
+    }());
+
+
+    /* ─── 6. Smooth scroll for anchor links ─── */
+    (function () {
+      var NAV_H = 64;
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          var targetId = anchor.getAttribute('href').slice(1);
+          var target   = document.getElementById(targetId);
+          if (!target) return;
+          e.preventDefault();
+          var top = target.getBoundingClientRect().top + window.scrollY - NAV_H;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+      });
+    }());
+  </script>
+
+</body>
+</html>
